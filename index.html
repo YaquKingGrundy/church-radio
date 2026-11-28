@@ -4,10 +4,68 @@
 <head>
     <meta charset="UTF-8">
     <title>Church Radio</title>
+    
+<style>
+    body {
+        margin: 0;
+        padding: 20px;
+        background: transparent;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    #now-playing {
+        width: 340px;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 15px;
+        background: #100d10;
+        border: 1px solid #9e2938;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(180, 20, 40, 0.4);
+    }
+
+    .radio-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #ef4556;
+        font-size: 11px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .on-air {
+        color: #ff4d5a;
+    }
+
+    .song-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .music-icon {
+        color: #ef4556;
+        font-size: 30px;
+    }
+
+    #song-title {
+        font-size: 14px;
+        font-weight: bold;
+        line-height: 1.4;
+    }
+
+    #song-artist {
+        font-size: 12px;
+        color: #aaaaaa;
+        margin-top: 4px;
+    }
+</style>
+
 </head>
 <body>
-    <h1>Church Radio // 01</h1>
-    <p>Audio System Initializing...</p>
 
 
 <div id="now-playing">
