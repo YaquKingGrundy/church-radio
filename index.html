@@ -22,6 +22,9 @@
     let currentSong = 0;
 
     const radio = document.getElementById("radio");
+    
+radio.volume = 0.15;
+
     const songTitle = document.getElementById("song-title");
 
     function playSong(index) {
@@ -37,10 +40,21 @@
         });
     }
 
-    radio.addEventListener("ended", () => {
-        const nextSong = (currentSong + 1) % playlist.length;
-        playSong(nextSong);
-    });
+    
+radio.addEventListener("ended", () => {
+    let nextSong;
+
+    if (playlist.length === 1) {
+        nextSong = 0;
+    } else {
+        do {
+            nextSong = Math.floor(Math.random() * playlist.length);
+        } while (nextSong === currentSong);
+    }
+
+    playSong(nextSong);
+});
+
 
     playSong(0);
 </script>
