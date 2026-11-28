@@ -8,8 +8,42 @@
 <body>
     <h1>Church Radio // 01</h1>
     <p>Audio System Initializing...</p>
-<audio id="radio" controls loop autoplay>
-     <source src="test.mp3" type="audio/mpeg">
-</audio>
+
+<h2 id="song-title">Now Playing: Test Track</h2>
+
+<audio id="radio" controls autoplay></audio>
+
+<script>
+    const playlist = [
+        { title: "Test Track 1", file: "test.mp3" },
+        { title: "Test Track 2", file: "test.mp3" }
+    ];
+
+    let currentSong = 0;
+
+    const radio = document.getElementById("radio");
+    const songTitle = document.getElementById("song-title");
+
+    function playSong(index) {
+        currentSong = index;
+        const song = playlist[currentSong];
+
+        radio.src = song.file;
+        songTitle.textContent = "Now Playing: " + song.title;
+
+        radio.load();
+        radio.play().catch(error => {
+            console.log("Autoplay blocked:", error);
+        });
+    }
+
+    radio.addEventListener("ended", () => {
+        const nextSong = (currentSong + 1) % playlist.length;
+        playSong(nextSong);
+    });
+
+    playSong(0);
+</script>
+
 </body>
 </html>
