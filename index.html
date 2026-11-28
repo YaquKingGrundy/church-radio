@@ -137,12 +137,24 @@ footer {
 <audio id="radio" autoplay></audio>
 
 <script>
+
 const playlist = [
-    {
-        title: "Dark Carnival With Warm Minor Menace",
-        artist: "Alex Morgan",
-        file: "Alex Morgan - Dark Carnival With Warm Minor Menace.mp3"
-    }
+  {
+    title: "Dark Carnival With Warm Minor Menace",
+    artist: "Alex Morgan",
+    file: "Alex Morgan - Dark Carnival With Warm Minor Menace.mp3"
+  },
+  {
+    title: "The Escalation",
+    artist: "Kevin MacLeod",
+    file: "The%20Escalation.mp3"
+  },
+  {
+    title: "Stormfront",
+    artist: "Kevin MacLeod",
+    file: "Stormfront.mp3"
+  }
+
 ];
 
 
@@ -273,7 +285,11 @@ radio.addEventListener("ended", () => {
 });
 
 
-    playSong(0);
+    const randomStart = Math.floor(
+  Math.random() * playlist.length
+);
+
+playSong(randomStart);
 </script>
 
 <footer>
