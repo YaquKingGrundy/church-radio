@@ -14,10 +14,17 @@
 <audio id="radio" controls autoplay></audio>
 
 <script>
-    const playlist = [
-        { title: "Test Track 1", file: "test.mp3" },
-        { title: "Test Track 2", file: "test.mp3" }
-    ];
+const playlist = [
+    {
+        title: "Dark Carnival With Warm Minor Menace",
+        file: "Alex Morgan - Dark Carnival With Warm Minor Menace.mp3"
+    },
+    {
+        title: "Test Track",
+        file: "test.mp3"
+    }
+];
+
 
     let currentSong = 0;
 
@@ -58,6 +65,19 @@ radio.addEventListener("ended", () => {
 
     playSong(0);
 </script>
+
+<footer>
+    <p>
+        Music: "Dark Carnival With Warm Minor Menace"
+        by Alex Morgan.
+        Source: Free Music Archive.
+        Licensed under
+        <a href="https://creativecommons.org/licenses/by/4.0/">
+            CC BY 4.0
+        </a>.
+        No modifications made.
+    </p>
+</footer>
 
 </body>
 </html>
