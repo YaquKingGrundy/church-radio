@@ -179,7 +179,7 @@ function setupVisualizer() {
 
     drawVisualizer();
 }
-
+const barHeights = new Array(40).fill(0);
 function drawVisualizer() {
     requestAnimationFrame(drawVisualizer);
 
@@ -207,7 +207,17 @@ ctx.shadowColor = "#ff003c";
 
     for (let i = 0; i < barCount; i++) {
         const value = frequencyData[i];
-        const barHeight = Math.max(3, value / 255 * canvas.height);
+        const targetHeight = Math.max(
+    3,
+    (value / 255) * canvas.height
+);
+
+const speed = targetHeight > barHeights[i] ? 0.65 : 0.12;
+
+barHeights[i] +=
+    (targetHeight - barHeights[i]) * speed;
+
+const barHeight = barHeights[i];
 
         const x = i * (barWidth + gap);
         const y = canvas.height - barHeight;
