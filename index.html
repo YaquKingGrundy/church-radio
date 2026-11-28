@@ -207,12 +207,14 @@ ctx.shadowColor = "#ff003c";
 
     for (let i = 0; i < barCount; i++) {
         const value = frequencyData[i];
-        const targetHeight = Math.max(
-    3,
-    (value / 255) * canvas.height
+        const boost = 1.5;
+
+const targetHeight = Math.min(
+    canvas.height,
+    Math.max(3, (value / 255) * canvas.height * boost)
 );
 
-const speed = targetHeight > barHeights[i] ? 0.65 : 0.12;
+const speed = targetHeight > barHeights[i] ? 0.85 : 0.10;
 
 barHeights[i] +=
     (targetHeight - barHeights[i]) * speed;
