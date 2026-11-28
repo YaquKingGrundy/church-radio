@@ -41,9 +41,24 @@ html {
         margin-bottom: 15px;
     }
 
-    .on-air {
-        color: #ff4d5a;
+    
+.on-air {
+    color: #ff4d5a;
+    animation: onAirPulse 2s infinite;
+}
+
+@keyframes onAirPulse {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 4px #ff4d5a;
     }
+
+    50% {
+        opacity: 0.4;
+        text-shadow: 0 0 12px #ff4d5a;
+    }
+}
+
 
     .song-info {
         display: flex;
