@@ -194,7 +194,15 @@ for (let i = 0; i < 8; i++) {
 }
 
 const bassLevel = bassTotal / 8;
+// Bass-reactive outer panel glow
+const panel = document.getElementById("visualizer");
 
+const glowPower = bassLevel / 255;
+
+const outerGlow = 8 + glowPower * 35;
+
+panel.style.boxShadow =
+    `0 0 ${outerGlow}px rgba(255, 0, 60, ${0.3 + glowPower * 0.6})`;
 // Convert bass strength into glow intensity
 const glowStrength = 12 + (bassLevel / 255) * 45;
 
