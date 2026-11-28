@@ -196,7 +196,7 @@ for (let i = 0; i < 8; i++) {
 const bassLevel = bassTotal / 8;
 
 // Convert bass strength into glow intensity
-const glowStrength = bassLevel / 255 * 25;
+const glowStrength = 12 + (bassLevel / 255) * 45;
 
 ctx.shadowBlur = glowStrength;
 ctx.shadowColor = "#ff003c";
@@ -212,7 +212,7 @@ ctx.shadowColor = "#ff003c";
         const x = i * (barWidth + gap);
         const y = canvas.height - barHeight;
 
-        ctx.fillStyle = "#ff354f";
+        ctx.fillStyle = "#ff1744";
         ctx.fillRect(x, y, barWidth, barHeight);
     }
 }
