@@ -151,6 +151,58 @@ const playlist = [
     const radio = document.getElementById("radio");
     
 radio.volume = 0.15;
+    
+const canvas = document.getElementById("audio-visualizer");
+const ctx = canvas.getContext("2d");
+
+canvas.width = 640;
+canvas.height = 100;
+
+let audioContext;
+let analyser;
+let frequencyData;
+
+function setupVisualizer() {
+    if (audioContext) return;
+
+    audioContext = new AudioContext();
+
+    const source = audioContext.createMediaElementSource(radio);
+
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 256;
+
+    source.connect(analyser);
+    analyser.connect(audioContext.destination);
+
+    frequencyData = new Uint8Array(analyser.frequencyBinCount);
+
+    drawVisualizer();
+}
+
+function drawVisualizer() {
+    requestAnimationFrame(drawVisualizer);
+
+    analyser.getByteFrequencyData(frequencyData);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const barCount = 40;
+    const gap = 4;
+    const barWidth = canvas.width / barCount - gap;
+
+    for (let i = 0; i < barCount; i++) {
+        const value = frequencyData[i];
+        const barHeight = Math.max(3, value / 255 * canvas.height);
+
+        const x = i * (barWidth + gap);
+        const y = canvas.height - barHeight;
+
+        ctx.fillStyle = "#ff354f";
+        ctx.fillRect(x, y, barWidth, barHeight);
+    }
+}
+
 
     const songTitle = document.getElementById("song-title");
     const songArtist = document.getElementById("song-artist")
@@ -164,6 +216,8 @@ radio.volume = 0.15;
         songArtist.textContent = song.artist;
 
         radio.load();
+        setupVisualizer();
+audioContext.resume();
         radio.play().catch(error => {
             console.log("Autoplay blocked:", error);
         });
